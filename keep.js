@@ -6,7 +6,7 @@
 	document.addEventListener("webglcontextlost", e => { if (e.target.id === "canvas") { e.stopImmediatePropagation(); K.lost = true; } }, true);   // before Godot's own
 	// The tab's title tells the generation, also while the browser does not draw the page; "in the background" = the browser takes the page for hidden.
 	const name = document.title;
-	K.title = () => { const t = K.gen < 0 ? name : "Generation " + K.gen + (document.hidden ? " (in the background)" : "") + " - " + name; if (document.title !== t) document.title = t; };
+	K.title = gen => { const t = gen < 0 ? name : "Generation " + gen + (document.hidden ? " (in the background)" : "") + " - " + name; if (document.title !== t) document.title = t; };
 	K.look = () => K.lost ? (document.hidden ? "hidden" : "seen") : "";
 	K.again = run => { if (run) sessionStorage.bcResume = run; location.reload(); };
 	K.run = () => { const r = sessionStorage.bcResume || ""; sessionStorage.removeItem("bcResume"); return r; };
